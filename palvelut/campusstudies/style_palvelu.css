@@ -1,0 +1,879 @@
+/* =========================================================
+   CampusStudies – yhteinen tyylitiedosto kaikille sivuille
+
+   Sisältö:
+   1. Muuttujat (värit, mitat)
+   2. Perustyylit (teksti, otsikot, linkit, kuvat)
+   3. Apuluokat
+   4. Sivun rakenne (yläpalkki, sisältö, alapalkki)
+   5. Yhteiset osat (osion otsikko, kortti, painike, tunniste)
+   6. Työpöytä (sivu1)
+   7. Kalenteri (sivu2)
+   8. Tapahtuma (sivu3)
+   9. Pikalinkit (pikalinkit.html)
+   10. Responsiivisuus
+   ========================================================= */
+
+
+/* =========================================================
+   1. Muuttujat
+   ========================================================= */
+:root {
+  /* Värit */
+  --paavari: #191970;          /* tummansininen: korostetut tekstit */
+  --korostus: #00629f;         /* sininen: yläpalkki, linkit, painikkeet */
+  --korostus-vaalea: #e6eeff;  /* vaaleansininen tausta */
+  --tausta: #f8f9ff;           /* sivun tausta */
+  --kortti: #ffffff;           /* korttien tausta */
+  --reuna: #d9e3f6;            /* reunaviivat */
+  --teksti: #121c2a;           /* leipäteksti */
+  --teksti-himmea: #464651;    /* lisätiedot */
+
+  /* Merkintätyyppien värit (kalenteri ja määräajat) */
+  --luento: #00629f;
+  --palautus: #d99a00;         /* keltainen */
+  --tapahtuma: #10b981;
+  --tentti: #ba1a1a;           /* punainen */
+
+  /* Tunnisteiden tekstivärit ja taustat (riittävä kontrasti) */
+  --punainen-teksti: #ba1a1a;
+  --punainen-tausta: #ffdad6;
+  --keltainen-teksti: #7a5900;
+  --keltainen-tausta: #ffefc7;
+  --vihrea-teksti: #006c4c;
+  --vihrea-tausta: #d7f5e8;
+
+  /* Fontit */
+  --fontti-otsikko: "Plus Jakarta Sans", "Inter", Arial, sans-serif;
+  --fontti-teksti: "Inter", Arial, Helvetica, sans-serif;
+
+  /* Tekstikoot: käytetään vain näitä kolmea pienempää kokoa */
+  --koko-pieni: 0.8125rem;     /* 13 px: tunnisteet, alapalkki */
+  --koko-himmea: 0.875rem;     /* 14 px: lisätiedot */
+  --koko-teksti: 1rem;         /* 16 px: leipäteksti */
+
+  /* Mitat */
+  --pyoristys: 0.75rem;
+  --varjo: 0 1px 3px rgba(18, 28, 42, 0.08);
+  --reunus: 1.25rem;           /* sivun reunatila */
+  --leveys: 30rem;             /* sisällön maksimileveys puhelimessa */
+}
+
+
+/* =========================================================
+   2. Perustyylit
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fontti-teksti);
+  font-size: var(--koko-teksti);
+  line-height: 1.5;
+  color: var(--teksti);
+  background: var(--tausta);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--fontti-otsikko);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+h1 { font-size: 1.125rem; }
+h2 { font-size: 1.125rem; }
+h3 { font-size: 1rem; }
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Kaikki tekstilinkit näyttävät samalta: sininen, lihavoitu, alleviivattu */
+a {
+  color: var(--korostus);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--paavari);
+}
+
+/* Näkyvä kohdistus näppäimistöllä liikkuessa */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--paavari);
+  outline-offset: 2px;
+}
+
+/* Tummassa yläpalkissa kohdistus valkoisena, jotta se erottuu */
+.ylapalkki a:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Lyhenteet (esim. kalenterin viikonpäivät) ilman pisteviivaa */
+abbr {
+  text-decoration: none;
+}
+
+
+/* =========================================================
+   3. Apuluokat
+   ========================================================= */
+
+/* Material Symbols -kuvake. Koristeellinen: HTML:ssä aina aria-hidden="true" */
+.ikoni {
+  font-family: "Material Symbols Outlined", sans-serif;
+  font-size: 1.25rem;
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+/* Teksti, joka on vain ruudunlukijaa varten */
+.piilotettu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Harmaa lisätieto (aika, paikka, kuvaus) */
+.himmea {
+  color: var(--teksti-himmea);
+  font-size: var(--koko-himmea);
+  line-height: 1.4;
+}
+
+/* Väli edelliseen elementtiin */
+.vali-ylla {
+  margin-top: 0.75rem;
+}
+
+/* "Siirry sisältöön" -linkki: näkyy vain näppäimistöllä */
+.hyppylinkki {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: var(--pyoristys);
+  background: var(--paavari);
+  color: #ffffff;
+}
+
+.hyppylinkki:focus {
+  top: 1rem;
+}
+
+
+/* =========================================================
+   4. Sivun rakenne
+   ========================================================= */
+
+/* --- Yläpalkki --- */
+.ylapalkki {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paavari);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.ylapalkki-sisalto {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: var(--leveys);
+  min-height: 3.5rem;
+  margin: 0 auto;
+  padding: 0.5rem var(--reunus);
+}
+
+.ylapalkki h1 {
+  flex: 1;
+}
+
+.takaisin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: -0.75rem;
+  border-radius: var(--pyoristys);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.takaisin:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+
+/* --- Sisältöalue --- */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: var(--leveys);
+  margin: 0 auto;
+  padding: 1.25rem var(--reunus) 6rem; /* alhaalla tilaa alapalkille */
+}
+
+/* --- Alapalkki (päävalikko) --- */
+.alapalkki {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--kortti);
+  border-top: 1px solid var(--reuna);
+  box-shadow: 0 -2px 8px rgba(25, 25, 112, 0.06);
+}
+
+.alapalkki ul {
+  display: flex;
+  justify-content: space-around;
+  max-width: var(--leveys);
+  margin: 0 auto;
+}
+
+.alapalkki a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  min-width: 4.5rem;
+  padding: 0.5rem 0.25rem;
+  color: var(--teksti-himmea);
+  font-size: var(--koko-pieni);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.alapalkki a:hover,
+.alapalkki a[aria-current="page"] {
+  color: var(--paavari);
+}
+
+/* Aktiivinen sivu: lihavoitu teksti ja kuvakkeen taustapilleri */
+.alapalkki a[aria-current="page"] {
+  font-weight: 700;
+}
+
+.alapalkki a[aria-current="page"] .ikoni {
+  padding: 0.125rem 1rem;
+  border-radius: 1rem;
+  background: var(--korostus-vaalea);
+}
+
+
+/* =========================================================
+   5. Yhteiset osat
+   ========================================================= */
+
+/* Osion otsikko + mahdollinen linkki oikealla */
+.osion-otsikko {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.osion-otsikko a {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--koko-himmea);
+  white-space: nowrap;
+}
+
+/* Valkoinen kortti */
+.kortti {
+  padding: 1rem;
+  background: var(--kortti);
+  border: 1px solid var(--reuna);
+  border-radius: var(--pyoristys);
+  box-shadow: var(--varjo);
+}
+
+/* Korttien sisäiset otsikot: sama tyyli joka sivulla */
+.kortin-otsikko {
+  font-family: var(--fontti-otsikko);
+  font-size: var(--koko-teksti);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Painike (sekä <button> että painikkeen näköinen <a>) */
+.painike {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: var(--pyoristys);
+  background: var(--korostus);
+  color: #ffffff;
+  font: inherit;
+  font-size: var(--koko-himmea);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.painike:hover {
+  background: var(--paavari);
+  color: #ffffff;
+}
+
+.painike.toissijainen {
+  background: var(--korostus-vaalea);
+  color: var(--paavari);
+}
+
+.painike.toissijainen:hover {
+  background: var(--reuna);
+}
+
+.painike.levea {
+  width: 100%;
+}
+
+/* Pieni pyöreä tunniste, esim. "Ilmainen" tai "Palautus pe 28.3." */
+.tunniste {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.625rem;
+  border-radius: 1rem;
+  background: var(--korostus-vaalea);
+  color: var(--paavari);
+  font-size: var(--koko-pieni);
+  font-weight: 600;
+}
+
+.tunniste .ikoni {
+  font-size: 1rem;
+}
+
+.tunniste.punainen {
+  background: var(--punainen-tausta);
+  color: var(--punainen-teksti);
+}
+
+.tunniste.keltainen {
+  background: var(--keltainen-tausta);
+  color: var(--keltainen-teksti);
+}
+
+.tunniste.vihrea {
+  background: var(--vihrea-tausta);
+  color: var(--vihrea-teksti);
+}
+
+/* Kalenterimerkintä (työpöytä ja kalenteri). Vasen reunaviiva kertoo tyypin. */
+.merkinnat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.merkinta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-left: 4px solid var(--luento);
+  border-radius: 0.625rem;
+  background: var(--tausta);
+  color: var(--teksti);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.merkinta.palautus  { border-left-color: var(--palautus); }
+.merkinta.tapahtuma { border-left-color: var(--tapahtuma); }
+.merkinta.tentti    { border-left-color: var(--tentti); }
+
+/* Linkkinä toimiva merkintä: nuoli oikealla ja korostus hiirellä */
+a.merkinta:hover {
+  background: var(--korostus-vaalea);
+  color: var(--teksti);
+}
+
+a.merkinta .ikoni {
+  margin-left: auto;
+  color: var(--korostus);
+}
+
+/* Päivän otsikko ja merkintöjen määrä samalla rivillä */
+.paiva-otsikko {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.paiva-otsikko .himmea {
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   6. Työpöytä (sivu1)
+   ========================================================= */
+
+/* --- Pikalinkkiruudukko --- */
+.pikalinkit {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.625rem;
+}
+
+.pikalinkki {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.75rem 0.25rem;
+  background: var(--kortti);
+  border: 1px solid var(--reuna);
+  border-radius: var(--pyoristys);
+  box-shadow: var(--varjo);
+  color: var(--teksti);
+  font-size: var(--koko-pieni);
+  text-align: center;
+  text-decoration: none;
+}
+
+.pikalinkki:hover {
+  border-color: var(--korostus);
+  color: var(--teksti);
+}
+
+.pikalinkki img {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.625rem;
+  object-fit: cover;
+}
+
+/* Punainen lukumäärämerkki logon kulmassa */
+.merkki {
+  position: absolute;
+  top: 0.375rem;
+  right: 0.375rem;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  border-radius: 1rem;
+  background: var(--punainen-teksti);
+  color: #ffffff;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+}
+
+/* --- Määräajat --- */
+.maaraajat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.maaraaika {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  border-left: 4px solid var(--palautus);  /* määräajat ovat palautuksia: keltainen */
+}
+
+/* --- Viikkopalkki --- */
+.viikko {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+  margin: 0.75rem 0 1rem;
+  text-align: center;
+}
+
+.viikko li {
+  padding: 0.375rem 0;
+  border-radius: 0.5rem;
+  color: var(--teksti-himmea);
+  font-size: var(--koko-pieni);
+}
+
+.viikko strong {
+  display: block;
+  color: var(--teksti);
+  font-size: var(--koko-teksti);
+}
+
+.viikko .tanaan,
+.viikko .tanaan strong {
+  background: var(--korostus);
+  color: #ffffff;
+}
+
+/* --- Opintojen edistyminen --- */
+.edistyminen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.luku {
+  padding: 0.75rem;
+  border-radius: 0.625rem;
+  background: var(--tausta);
+}
+
+.luku strong {
+  display: block;
+  color: var(--paavari);
+  font-family: var(--fontti-otsikko);
+  font-size: 1.5rem;
+}
+
+progress {
+  width: 100%;
+  height: 0.5rem;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--reuna);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+progress::-webkit-progress-bar   { background: var(--reuna); }
+progress::-webkit-progress-value { background: var(--korostus); }
+progress::-moz-progress-bar      { background: var(--korostus); }
+
+
+/* =========================================================
+   7. Kalenteri (sivu2)
+   ========================================================= */
+.kuukausi-otsikko {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.kalenteri {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+}
+
+.kalenteri th {
+  padding: 0.375rem 0;
+  color: var(--teksti-himmea);
+  font-size: var(--koko-pieni);
+  font-weight: 600;
+}
+
+.kalenteri td {
+  height: 2.75rem;
+  padding: 0.125rem;
+  font-size: var(--koko-himmea);
+  vertical-align: top;
+}
+
+/* Edellisen ja seuraavan kuukauden päivät */
+.kalenteri .muu-kk {
+  color: #6b6a7a;
+}
+
+/* Tämä päivä: sininen ympyrä numeron ympärillä */
+.paivan-numero {
+  display: inline-block;
+  min-width: 1.75rem;
+  border-radius: 50%;
+}
+
+.tanaan .paivan-numero {
+  background: var(--korostus);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Värilliset pisteet päivän merkinnöille */
+.pisteet {
+  display: flex;
+  justify-content: center;
+  gap: 0.1875rem;
+  margin-top: 0.1875rem;
+}
+
+.piste {
+  display: inline-block;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--luento);
+}
+
+.piste.palautus  { background: var(--palautus); }
+.piste.tapahtuma { background: var(--tapahtuma); }
+.piste.tentti    { background: var(--tentti); }
+
+/* Värien selite kalenterin alla */
+.selite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--reuna);
+  color: var(--teksti-himmea);
+  font-size: var(--koko-pieni);
+}
+
+.selite li {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+
+/* =========================================================
+   8. Tapahtuma (sivu3)
+   ========================================================= */
+.tapahtuma-kuva {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--pyoristys);
+  box-shadow: var(--varjo);
+}
+
+.tapahtuma-kuva img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.tagit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Aika, paikka ja ilmoittautuneet: kuvake vasemmalla, teksti oikealla */
+.tiedot {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+}
+
+.tiedot div {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.tiedot dt {
+  color: var(--korostus);
+}
+
+.tiedot dd {
+  margin: 0;
+}
+
+/* Osallistujien pienet kuvat limittäin */
+.osallistujat {
+  display: flex;
+  margin: 0.5rem 0;
+}
+
+.osallistujat img {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-right: -0.5rem;
+  border: 2px solid var(--kortti);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* "Mitä ilta tarjoaa?" -lista */
+.tarjoilu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.tarjoilu li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.emoji {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.kartta {
+  width: 100%;
+  height: 10rem;
+  margin-top: 0.75rem;
+  border-radius: var(--pyoristys);
+  object-fit: cover;
+}
+
+.ilmoittautuminen {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Punainen "Poista tapahtuma" -painike */
+.painike.punainen {
+  background: var(--punainen-teksti);
+}
+
+.painike.punainen:hover {
+  background: #93000a;
+}
+
+
+/* =========================================================
+   9. Pikalinkit (pikalinkit.html)
+   ========================================================= */
+.linkkilista {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.linkkilista a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 1rem;
+  background: var(--kortti);
+  border: 1px solid var(--reuna);
+  border-radius: var(--pyoristys);
+  box-shadow: var(--varjo);
+  color: var(--teksti);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.linkkilista a:hover {
+  border-color: var(--korostus);
+  color: var(--teksti);
+}
+
+.linkkilista img {
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.75rem;
+  object-fit: cover;
+}
+
+/* Nuolikuvake oikeassa reunassa */
+.linkkilista .ikoni {
+  margin-left: auto;
+  color: var(--korostus);
+}
+
+
+/* =========================================================
+   10. Responsiivisuus
+   ========================================================= */
+
+/* Hyvin kapeat puhelimet (alle 352 px) */
+@media (max-width: 22rem) {
+  :root {
+    --reunus: 1rem;
+  }
+
+  .pikalinkit {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tabletit ja tietokoneet (yli 768 px): leveämpi sisältö ja kaksi palstaa */
+@media (min-width: 48rem) {
+  :root {
+    --leveys: 60rem;
+    --reunus: 2rem;
+  }
+
+  h1,
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    padding-top: 2rem;
+  }
+
+  /* Osio, joka vie koko rivin leveyden */
+  .koko-leveys {
+    grid-column: 1 / -1;
+  }
+
+  .linkkilista {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .kalenteri td {
+    height: 3.5rem;
+  }
+
+  /* Tapahtuman kuva on 480 px leveä: ei venytetä sitä suuremmaksi */
+  .tapahtuma-kuva {
+    max-width: 30rem;
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,95 @@
+/* Muuttujat: CampusConnectin värit */
+:root {
+  --color-primary: rgb(0, 121, 194);
+  --color-text: black;
+  --color-background: white;
+  --color-background-secondary: rgb(0, 121, 194);
+  --color-text-secondary: white;
+}
+
+body {
+  font-family: Roboto, sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  margin: 0;
+}
+
+header {
+  padding: 0px 15px;
+}
+
+header a {
+  color: var(--color-primary);
+}
+
+main {
+  max-width: 800px;
+  margin: auto;
+  padding: 0px 15px 70px 15px;
+}
+
+h1, h2 {
+  color: var(--color-primary);
+  text-align: center;
+}
+
+h1 img {
+  width: 50px;
+  vertical-align: middle;
+}
+
+.coloraccent {
+  color: var(--color-primary);
+}
+
+.quote {
+  border-left: var(--color-primary) solid 5px;
+  padding-left: 20px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  font-style: italic;
+}
+
+.kuva {
+  width: 80%;
+  max-width: 500px;
+  display: block;
+  margin: auto;
+  border-radius: 10px;
+}
+
+.kuvateksti {
+  font-size: 12px;
+  text-align: center;
+}
+
+.kuvateksti a {
+  color: var(--color-text);
+}
+
+.flex-item {
+  flex: 1;
+}
+
+/* Leveämmällä näytöllä teksti ja kuva vierekkäin */
+@media (min-width: 530px) {
+  .flex-container {
+    display: flex;
+  }
+}
+
+footer {
+  background-color: var(--color-background-secondary);
+  color: var(--color-text-secondary);
+  text-align: center;
+  display: flex;
+  height: 50px;
+  width: 100%;
+  position: fixed;
+  bottom: 0px;
+  padding: 5px 0px 0px 0px;
+}
+
+footer div {
+  flex: 1;
+}

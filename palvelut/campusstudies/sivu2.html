@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalenteri – CampusStudies</title>
+  <meta name="description" content="Opiskelijan kuukausikalenteri: luennot, palautukset, tentit ja tapahtumat.">
+
+  <!-- Fontit ja kuvakkeet (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&amp;display=block">
+
+  <!-- Oma tyylitiedosto -->
+  <link rel="stylesheet" href="style_palvelu.css">
+</head>
+<body>
+  <a class="hyppylinkki" href="#sisalto">Siirry sisältöön</a>
+
+  <!-- ========== YLÄPALKKI ========== -->
+  <header class="ylapalkki">
+    <div class="ylapalkki-sisalto">
+      <a class="takaisin" href="sivu1.html"><span class="ikoni" aria-hidden="true">arrow_back_ios_new</span><span class="piilotettu">Takaisin työpöydälle</span></a>
+      <h1>Kalenteri</h1>
+    </div>
+  </header>
+
+  <!-- ========== SISÄLTÖ ========== -->
+  <main id="sisalto">
+
+    <!-- Kuukausikalenteri -->
+    <section class="kortti" aria-labelledby="kuukausi-otsikko">
+      <div class="kuukausi-otsikko">
+        <span class="ikoni" aria-hidden="true">calendar_today</span>
+        <h2 id="kuukausi-otsikko">Maaliskuu 2025</h2>
+      </div>
+
+      <!-- Pisteet näyttävät päivän merkinnät. Piilotettu teksti kertoo saman ruudunlukijalle. -->
+      <table class="kalenteri">
+        <caption class="piilotettu">Maaliskuu 2025</caption>
+        <thead>
+          <tr>
+            <th scope="col"><abbr title="maanantai">Ma</abbr></th>
+            <th scope="col"><abbr title="tiistai">Ti</abbr></th>
+            <th scope="col"><abbr title="keskiviikko">Ke</abbr></th>
+            <th scope="col"><abbr title="torstai">To</abbr></th>
+            <th scope="col"><abbr title="perjantai">Pe</abbr></th>
+            <th scope="col"><abbr title="lauantai">La</abbr></th>
+            <th scope="col"><abbr title="sunnuntai">Su</abbr></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="muu-kk">24</td>
+            <td class="muu-kk">25</td>
+            <td class="muu-kk">26</td>
+            <td class="muu-kk">27</td>
+            <td class="muu-kk">28</td>
+            <td>1</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>4<span class="pisteet"><span class="piste"></span></span><span class="piilotettu">: luento</span></td>
+            <td>5</td>
+            <td>6<span class="pisteet"><span class="piste"></span></span><span class="piilotettu">: luento</span></td>
+            <td>7</td>
+            <td>8</td>
+            <td>9</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>11<span class="pisteet"><span class="piste"></span></span><span class="piilotettu">: luento</span></td>
+            <td>12</td>
+            <td>13<span class="pisteet"><span class="piste"></span><span class="piste palautus"></span></span><span class="piilotettu">: luento ja palautus</span></td>
+            <td>14</td>
+            <td>15</td>
+            <td>16</td>
+          </tr>
+          <tr>
+            <td>17</td>
+            <td>18<span class="pisteet"><span class="piste"></span></span><span class="piilotettu">: luento</span></td>
+            <td>19</td>
+            <td>20<span class="pisteet"><span class="piste"></span><span class="piste tentti"></span></span><span class="piilotettu">: luento ja tentti</span></td>
+            <td>21</td>
+            <td>22</td>
+            <td>23</td>
+          </tr>
+          <tr>
+            <td>24</td>
+            <td>25<span class="pisteet"><span class="piste"></span></span><span class="piilotettu">: luento</span></td>
+            <td>26</td>
+            <td class="tanaan" aria-current="date"><span class="paivan-numero">27</span><span class="pisteet"><span class="piste"></span><span class="piste tapahtuma"></span><span class="piste palautus"></span></span><span class="piilotettu">: tänään, luento, tapahtuma ja palautus</span></td>
+            <td>28<span class="pisteet"><span class="piste tentti"></span><span class="piste palautus"></span></span><span class="piilotettu">: tentti-ilmoittautuminen ja palautus</span></td>
+            <td>29</td>
+            <td>30</td>
+          </tr>
+          <tr>
+            <td>31<span class="pisteet"><span class="piste palautus"></span></span><span class="piilotettu">: palautus</span></td>
+            <td class="muu-kk">1</td>
+            <td class="muu-kk">2</td>
+            <td class="muu-kk">3</td>
+            <td class="muu-kk">4</td>
+            <td class="muu-kk">5</td>
+            <td class="muu-kk">6</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ul class="selite" aria-label="Värien selitteet">
+        <li><span class="piste"></span>Luento</li>
+        <li><span class="piste palautus"></span>Palautus</li>
+        <li><span class="piste tapahtuma"></span>Tapahtuma</li>
+        <li><span class="piste tentti"></span>Tentti</li>
+      </ul>
+    </section>
+
+    <!-- Päivien merkinnät (tietokoneella oikeassa palstassa) -->
+    <div>
+      <section aria-labelledby="tanaan-otsikko">
+        <div class="paiva-otsikko">
+          <h2 id="tanaan-otsikko">Tänään, torstai 27.3.</h2>
+          <span class="himmea">3 merkintää</span>
+        </div>
+        <ul class="merkinnat">
+          <li class="merkinta">
+            <div>
+              <p class="kortin-otsikko">Käyttöliittymäarkkitehtuurit</p>
+              <p class="himmea">10:15–11:45 · Luento, sali B204 ja Teams</p>
+            </div>
+          </li>
+          <li>
+            <a class="merkinta tapahtuma" href="sivu3.html">
+              <div>
+                <p class="kortin-otsikko">Nordic Tech Hackathon &amp; Pitch Night</p>
+                <p class="himmea">17:00–21:00 · Tapahtuma, Innovaatiokeskus Spark</p>
+              </div>
+              <span class="ikoni" aria-hidden="true">arrow_forward</span>
+            </a>
+          </li>
+          <li class="merkinta palautus">
+            <div>
+              <p class="kortin-otsikko">Prototyypin palautus</p>
+              <p class="himmea">23:59 · Palautus Moodleen</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="vali-ylla" aria-labelledby="huomenna-otsikko">
+        <div class="paiva-otsikko">
+          <h2 id="huomenna-otsikko">Huomenna, perjantai 28.3.</h2>
+          <span class="himmea">2 merkintää</span>
+        </div>
+        <ul class="merkinnat">
+          <li class="merkinta tentti">
+            <div>
+              <p class="kortin-otsikko">Uusintatentin ilmoittautuminen päättyy</p>
+              <p class="himmea">12:00 · Ohjelmistotekniikan perusteet</p>
+              <a href="https://mynet.haaga-helia.fi/">Ilmoittaudu Pepissä</a>
+            </div>
+          </li>
+          <li class="merkinta palautus">
+            <div>
+              <p class="kortin-otsikko">Sprint 2 -raportti</p>
+              <p class="himmea">23:59 · Ohjelmistotuotannon menetelmät, palautus Moodleen</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========== ALAPALKKI (sama kaikilla sivuilla, aria-current = nykyinen sivu) ========== -->
+  <nav class="alapalkki" aria-label="Päävalikko">
+    <ul>
+      <li><a href="sivu1.html"><span class="ikoni" aria-hidden="true">menu_book</span>Työpöytä</a></li>
+      <li><a href="sivu2.html" aria-current="page"><span class="ikoni" aria-hidden="true">calendar_month</span>Kalenteri</a></li>
+      <li><a href="pikalinkit.html"><span class="ikoni" aria-hidden="true">apps</span>Pikalinkit</a></li>
+    </ul>
+  </nav>
+</body>
+</html>

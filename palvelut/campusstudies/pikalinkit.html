@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pikalinkit ja työkalut – CampusStudies</title>
+  <meta name="description" content="Kaikki opiskelijan tärkeimmät palvelut yhdessä paikassa: Moodle, Peppi, Outlook, M365, opiskelijaravintolat, Kide.app, Frank ja Tuudo.">
+
+  <!-- Fontit ja kuvakkeet (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&amp;display=block">
+
+  <!-- Oma tyylitiedosto -->
+  <link rel="stylesheet" href="style_palvelu.css">
+</head>
+<body>
+  <a class="hyppylinkki" href="#sisalto">Siirry sisältöön</a>
+
+  <!-- ========== YLÄPALKKI ========== -->
+  <header class="ylapalkki">
+    <div class="ylapalkki-sisalto">
+      <a class="takaisin" href="sivu1.html"><span class="ikoni" aria-hidden="true">arrow_back_ios_new</span><span class="piilotettu">Takaisin työpöydälle</span></a>
+      <h1>Pikalinkit ja työkalut</h1>
+    </div>
+  </header>
+
+  <!-- ========== SISÄLTÖ ========== -->
+  <main id="sisalto">
+
+    <!-- Opintoihin liittyvät palvelut -->
+    <section aria-labelledby="opinnot-otsikko">
+      <div class="osion-otsikko">
+        <h2 id="opinnot-otsikko">Opinnot</h2>
+      </div>
+      <ul class="linkkilista">
+        <li>
+          <a href="https://hhmoodle.haaga-helia.fi/">
+            <img src="Kuvat/moodle.jpg" alt="" width="160" height="160">
+            <div>
+              <p class="kortin-otsikko">Moodle</p>
+              <p class="himmea">Kurssit, materiaalit ja palautukset</p>
+            </div>
+            <span class="ikoni" aria-hidden="true">open_in_new</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://mynet.haaga-helia.fi/">
+            <img src="Kuvat/peppi.jpg" alt="" width="160" height="160">
+            <div>
+              <p class="kortin-otsikko">Peppi</p>
+              <p class="himmea">Opintosuunnitelma, ilmoittautumiset ja arvosanat</p>
+            </div>
+            <span class="ikoni" aria-hidden="true">open_in_new</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://outlook.office.com/mail/">
+            <img src="Kuvat/outlook.jpg" alt="" width="160" height="160">
+            <div>
+              <p class="kortin-otsikko">Outlook</p>
+              <p class="himmea">Koulun sähköposti ja kalenteri</p>
+            </div>
+            <span class="ikoni" aria-hidden="true">open_in_new</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.office.com/">
+            <img src="Kuvat/m365.jpg" alt="" width="160" height="147">
+            <div>
+              <p class="kortin-otsikko">Microsoft 365</p>
+              <p class="himmea">Teams, Word, OneDrive ja muut työkalut</p>
+            </div>
+            <span class="ikoni" aria-hidden="true">open_in_new</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Opiskelijaelämän palvelut -->
+    <section aria-labelledby="arki-otsikko">
+      <div class="osion-otsikko">
+        <h2 id="arki-otsikko">Opiskelijaelämä</h2>
+      </div>
+      <ul class="linkkilista">
+        <li>
+          <a href="https://opiskelijaravintolat.fi/">
+            <img src="Kuvat/ravintolat.png" alt="" width="160" height="160">
+            <div>
+              <p class="kortin-otsikko">Opiskelijaravintolat.fi</p>
+              <p class="himmea">Päivän ruokalistat ja aukioloajat</p>
+            </div>
+            <span class="ikoni" aria-hidden="true">open_in_new</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://kide.app/">
+            <img src="Kuvat/kide.png" alt="" width="159" height="160">
+            <div>
+              <p class="kortin-otsikko">Kide.app</p>
+              <p class="himmea">Opiskelijatapahtumat ja liput</p>
+            </div>
+            <span class="ikoni" aria-hidden="true">open_in_new</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.frank.fi/">
+            <img src="Kuvat/frank.png" alt="" width="160" height="160">
+            <div>
+              <p class="kortin-otsikko">Frank</p>
+              <p class="himmea">Digitaalinen opiskelijakortti ja opiskelijaedut</p>
+            </div>
+            <span class="ikoni" aria-hidden="true">open_in_new</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.tuudo.fi/">
+            <img src="Kuvat/tuudo.png" alt="" width="160" height="160">
+            <div>
+              <p class="kortin-otsikko">Tuudo</p>
+              <p class="himmea">Lukujärjestys, opintosuoritukset ja kampuksen palvelut</p>
+            </div>
+            <span class="ikoni" aria-hidden="true">open_in_new</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ========== ALAPALKKI (sama kaikilla sivuilla, aria-current = nykyinen sivu) ========== -->
+  <nav class="alapalkki" aria-label="Päävalikko">
+    <ul>
+      <li><a href="sivu1.html"><span class="ikoni" aria-hidden="true">menu_book</span>Työpöytä</a></li>
+      <li><a href="sivu2.html"><span class="ikoni" aria-hidden="true">calendar_month</span>Kalenteri</a></li>
+      <li><a href="pikalinkit.html" aria-current="page"><span class="ikoni" aria-hidden="true">apps</span>Pikalinkit</a></li>
+    </ul>
+  </nav>
+</body>
+</html>
